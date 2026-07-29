@@ -10,16 +10,20 @@ import {
 
 
 resource "aws_iam_role" "lambda_role" {
-  assume_role_policy = jsonencode({
-    Statement = [{
-      Action = "sts:AssumeRole"
-      Effect = "Allow"
-      Principal = {
-        Service = "lambda.amazonaws.com"
-      }
-    }]
-    Version = "2012-10-17"
-  })
-  name = "terraform-lambda-role-0bziu70k"
-  path = "/service-role/"
+  assume_role_policy = data.aws_iam_policy_document.assume_lambda_execution_role.json
+  name               = "terraform-lambda-role-0bziu70k"
+  path               = "/service-role/"
+}
+
+
+data "aws_iam_policy_document" "assume_lambda_execution_role" {
+  statement {
+    effect = "Allow"
+    principals {
+      type        = "Service"
+      identifiers = ["lambda.amazonaws.com"]
+    }
+    actions = ["sts:AssumeRole"]
+  }
+
 }
