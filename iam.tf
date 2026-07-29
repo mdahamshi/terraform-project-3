@@ -33,21 +33,28 @@ data "aws_iam_policy_document" "assume_lambda_execution_role" {
   }
 
 }
+data "aws_caller_identity" "current" {}
+data "aws_region" "current" {}
+
+data "aws_iam_policy_document" "lambda_execution" {
+  statement {
+    effect    = "Allow"
+    resources = ["arn:aws:logs:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:*"]
+    actions   = ["logs:CreateLogGroup"]
+  }
+
+  statement {
+    effect    = "Allow"
+    resources = ["arn:aws:logs:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:log-group:/aws/lambda/terraform-lambda:*"]
+    actions   = ["logs:CreateLogStream", "logs:PutLogEvents"]
+  }
+
+}
+
 
 
 resource "aws_iam_policy" "lambda_execution" {
-  name = "AWSLambdaBasicExecutionRole-fc1bc675-3503-48bf-ac18-d8cd248398d0"
-  path = "/service-role/"
-  policy = jsonencode({
-    Statement = [{
-      Action   = "logs:CreateLogGroup"
-      Effect   = "Allow"
-      Resource = "arn:aws:logs:eu-west-1:953907014716:*"
-      }, {
-      Action   = ["logs:CreateLogStream", "logs:PutLogEvents"]
-      Effect   = "Allow"
-      Resource = ["arn:aws:logs:eu-west-1:953907014716:log-group:/aws/lambda/terraform-lambda:*"]
-    }]
-    Version = "2012-10-17"
-  })
+  name   = "AWSLambdaBasicExecutionRole-fc1bc675-3503-48bf-ac18-d8cd248398d0"
+  path   = "/service-role/"
+  policy = data.aws_iam_policy_document.lambda_execution.json
 }
