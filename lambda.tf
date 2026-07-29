@@ -10,13 +10,14 @@ data "archive_file" "lambda" {
 }
 
 resource "aws_lambda_function" "this" {
-  architectures = ["x86_64"]
-  description   = "A starter AWS Lambda function."
-  filename      = "lambda.zip"
-  function_name = "terraform-lambda"
-  handler       = "index.handler"
-  role          = "arn:aws:iam::953907014716:role/service-role/terraform-lambda-role-0bziu70k"
-  runtime       = "nodejs22.x"
+  architectures    = ["x86_64"]
+  description      = "A starter AWS Lambda function."
+  filename         = "lambda.zip"
+  function_name    = "terraform-lambda"
+  handler          = "index.handler"
+  role             = "arn:aws:iam::953907014716:role/service-role/terraform-lambda-role-0bziu70k"
+  runtime          = "nodejs22.x"
+  source_code_hash = data.archive_file.lambda.output_base64sha256
   tags = {
     "lambda-console:blueprint" = "hello-world"
   }
