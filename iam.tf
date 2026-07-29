@@ -5,6 +5,8 @@ import {
   to = aws_iam_role.lambda_role
   id = "terraform-lambda-role-0bziu70k"
 }
+# run this to get the basic resource config
+# terraform plan -generate-config-out=generated.tf
 
 
 resource "aws_iam_role" "lambda_role" {
