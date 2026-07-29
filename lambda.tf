@@ -3,12 +3,16 @@ import {
   id = "terraform-lambda"
 }
 
-
+data "archive_file" "lambda" {
+  type        = "zip"
+  source_file = "${path.root}/build/index.mjs"
+  output_path = "${path.root}/lambda.zip"
+}
 
 resource "aws_lambda_function" "this" {
   architectures = ["x86_64"]
   description   = "A starter AWS Lambda function."
-  filename      = null
+  filename      = "lambda.zip"
   function_name = "terraform-lambda"
   handler       = "index.handler"
   role          = "arn:aws:iam::953907014716:role/service-role/terraform-lambda-role-0bziu70k"
