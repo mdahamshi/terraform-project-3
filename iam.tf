@@ -11,12 +11,12 @@ import {
 
 import {
   to = aws_iam_policy.lambda_execution
-  id = local.imported_lambda_policy
+  id = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy/service-role/${local.imported_lambda_policy}"
 }
 
 resource "aws_iam_role" "lambda_role" {
   assume_role_policy  = data.aws_iam_policy_document.assume_lambda_execution_role.json
-  name                = "terraform-lambda-role-0bziu70k"
+  name                = local.imported_lambda_role
   path                = "/service-role/"
   managed_policy_arns = [aws_iam_policy.lambda_execution.arn]
 }
@@ -54,7 +54,7 @@ data "aws_iam_policy_document" "lambda_execution" {
 
 
 resource "aws_iam_policy" "lambda_execution" {
-  name   = "AWSLambdaBasicExecutionRole-fc1bc675-3503-48bf-ac18-d8cd248398d0"
+  name   = local.imported_lambda_policy
   path   = "/service-role/"
   policy = data.aws_iam_policy_document.lambda_execution.json
 }
