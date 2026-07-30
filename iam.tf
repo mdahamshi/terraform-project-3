@@ -3,7 +3,7 @@
 
 import {
   to = aws_iam_role.lambda_role
-  id = "terraform-lambda-role-0bziu70k"
+  id = local.imported_lambda_role
 }
 # run this to get the basic resource config
 # terraform plan -generate-config-out=generated.tf
@@ -11,7 +11,7 @@ import {
 
 import {
   to = aws_iam_policy.lambda_execution
-  id = "arn:aws:iam::953907014716:policy/service-role/AWSLambdaBasicExecutionRole-fc1bc675-3503-48bf-ac18-d8cd248398d0"
+  id = local.imported_lambda_policy
 }
 
 resource "aws_iam_role" "lambda_role" {
