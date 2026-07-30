@@ -30,3 +30,17 @@ resource "aws_lambda_function" "this" {
     log_group  = aws_cloudwatch_log_group.lambda.name
   }
 }
+
+
+resource "aws_lambda_function_url" "this" {
+  function_name      = aws_lambda_function.this.function_name
+  authorization_type = "NONE"
+}
+
+
+resource "aws_lambda_permission" "function_url_invoke_function" {
+  statement_id  = "FunctionURLAllowPublicAccessInvokeFunction"
+  action        = "lambda:InvokeFunction"
+  function_name = aws_lambda_function.this.function_name
+  principal     = "*"
+}
